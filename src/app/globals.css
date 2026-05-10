@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: "Geist", "Geist Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", "Geist Mono Fallback", ui-monospace, monospace;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  background: #f7f4ea;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, rgba(112, 165, 93, 0.14), transparent 26%),
+    radial-gradient(circle at right center, rgba(234, 179, 8, 0.1), transparent 22%),
+    linear-gradient(180deg, #f7f4ea 0%, #edf5e8 42%, #f9f7f1 100%);
+  color: #163423;
+}
+
+* {
+  border-color: rgba(22, 52, 35, 0.12);
+}
+
+@layer base {
+  ::selection {
+    background: rgba(245, 177, 0, 0.9);
+    color: #0f2d1d;
+  }
+}
+
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .panel {
+    @apply rounded-[2rem] border border-emerald-950/8 bg-white/88 shadow-[0_18px_55px_rgba(40,74,45,0.12)] backdrop-blur-md;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center rounded-full border border-emerald-900/10 bg-emerald-700/8 px-3 py-1 text-[0.7rem] font-semibold uppercase tracking-[0.28em] text-emerald-900;
+  }
+
+  .field-label {
+    @apply mb-2 block text-sm font-medium text-emerald-950/80;
+  }
+
+  .field-input {
+    @apply w-full rounded-2xl border border-emerald-950/10 bg-white px-4 py-3 text-sm text-emerald-950 outline-none transition placeholder:text-emerald-950/35 focus:border-emerald-700/45 focus:bg-white;
+  }
+
+  .field-textarea {
+    @apply min-h-32 w-full resize-y rounded-2xl border border-emerald-950/10 bg-white px-4 py-3 text-sm text-emerald-950 outline-none transition placeholder:text-emerald-950/35 focus:border-emerald-700/45 focus:bg-white;
+  }
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.admin-theme .panel {
+  @apply border-white/10 bg-white/5 shadow-[0_22px_80px_rgba(0,0,0,0.35)];
+}
+
+.admin-theme .eyebrow {
+  @apply border-amber-300/20 bg-amber-300/10 text-amber-100;
+}
+
+.admin-theme .field-label {
+  @apply text-white/80;
+}
+
+.admin-theme .field-input {
+  @apply border-white/10 bg-black/20 text-white placeholder:text-white/35 focus:border-amber-300/55 focus:bg-black/30;
+}
+
+.admin-theme .field-textarea {
+  @apply border-white/10 bg-black/20 text-white placeholder:text-white/35 focus:border-amber-300/55 focus:bg-black/30;
+}
